@@ -59,7 +59,7 @@
           <p class="eyebrow">La vidriera de Pandora</p>
           <h2 id="collection-title">Elegí tu próximo look.</h2>
         </div>
-        <p>Elegí el talle y el color en cada ficha. Podés preparar tu pedido y llevarlo a WhatsApp.</p>
+        <p>Mirá los precios de la demo, elegí tu talle y color, y prepará un pedido de prueba por WhatsApp.</p>
       </div>
       <div class="catalogue-controls" role="group" aria-label="Filtrar por tipo de prenda" id="filters"></div>
       <p id="product-count" class="sr-only" role="status"></p>
@@ -112,13 +112,40 @@
       </div>
     </section>
 
-    <section class="proposal section-width" aria-labelledby="proposal-title">
-      <div>
-        <p class="eyebrow">Una propuesta para Pandora</p>
-        <h2 id="proposal-title">Tu vidriera, en un solo link.</h2>
-        <p>Desde la bio de Instagram, tus clientas podrían ver las prendas, elegir talle y color y armar un pedido para WhatsApp.</p>
+    <section class="proposal section-width" id="propuesta" aria-labelledby="proposal-title">
+      <div class="proposal-intro">
+        <div>
+          <p class="eyebrow">Una propuesta para Pandora</p>
+          <h2 id="proposal-title">Tu vidriera, en un solo link.</h2>
+          <p>Tu catálogo puede estar abierto las 24 horas, incluso cuando el local está cerrado. Desde la bio de Instagram, tus clientas pueden buscar una prenda, ver el precio y consultar talles y colores antes de escribirte.</p>
+        </div>
+        <a class="button button-dark" href="#coleccion">Probá el catálogo <span aria-hidden="true">↑</span></a>
       </div>
-      <a class="button button-dark" href="#coleccion">Probá el catálogo <span aria-hidden="true">↑</span></a>
+      <div class="proposal-benefits">
+        <div><h3>Menos preguntas repetidas</h3><p>El horario, la dirección y las dudas frecuentes quedan publicados. Cada ficha reúne fotos, precio, talle y color para que la clienta pueda decidir desde el celu.</p></div>
+        <div><h3>Pedidos listos en WhatsApp</h3><p>Te llega un mensaje con las prendas elegidas, las cantidades, el total y un enlace a cada ficha. Podés abrirla para revisar el precio antes de confirmar.</p></div>
+        <div><h3>El pago y la entrega los manejás vos</h3><p>Podés acordar efectivo al retirar, transferencia por alias o Mercado Pago. Confirmado el pedido, coordinás el retiro en el local o un envío según lo que ofrezcas.</p></div>
+      </div>
+    </section>
+
+    <section class="faq section-width" id="preguntas" aria-labelledby="faq-title">
+      <h2 id="faq-title">Preguntas frecuentes</h2>
+      <details>
+        <summary>¿Puedo mirar las prendas fuera del horario del local?</summary>
+        <p>Sí, el catálogo se puede recorrer a cualquier hora. <a href="#local">Consultá el horario y la dirección del local</a> para planear tu visita.</p>
+      </details>
+      <details>
+        <summary>¿Cómo hago un pedido?</summary>
+        <p>Abrí la ficha, elegí el talle, el color y la cantidad. Al tocar «Comprar», el carrito arma un mensaje con el total y la ficha de cada prenda. En esta demo, el mensaje va al WhatsApp de prueba de Mi Negocio Web.</p>
+      </details>
+      <details>
+        <summary>¿Cómo se coordina el pago?</summary>
+        <p>En una venta real, Pandora confirmaría el importe y los medios habilitados antes de cobrar. El efectivo al retirar, la transferencia por alias y Mercado Pago son ejemplos. Los precios de esta demo son de prueba.</p>
+      </details>
+      <details>
+        <summary>¿Puedo retirar mi pedido o pedir un envío?</summary>
+        <p>El retiro se podría coordinar por WhatsApp en Alvear 125. Los envíos, el costo y los plazos dependerían de lo que acuerdes con el local.</p>
+      </details>
     </section>
   </main>
 
@@ -138,6 +165,7 @@
         <span class="product-meta">
           <span class="product-category"></span>
           <span class="product-name"></span>
+          <span class="product-card-price"></span>
           <span class="product-arrow" aria-hidden="true">↗</span>
         </span>
       </button>
@@ -147,7 +175,7 @@
   <template id="cart-item">
     <li>
       <img width="53" height="53" alt="">
-      <div><strong></strong><p></p></div>
+      <div><strong></strong><p></p><span class="item-subtotal"></span></div>
       <div class="cart-controls">
         <div class="stepper">
           <button class="decrease-button" type="button">−</button>
@@ -163,20 +191,18 @@
     <button class="close-button" type="button" data-close aria-label="Cerrar ficha" autofocus>×</button>
     <div class="product-layout">
       <div class="detail-gallery">
-        <figure>
-          <img id="detail-image" class="detail-image" alt="">
-          <figcaption id="detail-caption" aria-live="polite"></figcaption>
-        </figure>
-        <div class="gallery-controls" id="gallery-controls" role="group" aria-label="Vistas de la prenda"></div>
+        <img id="detail-image" class="detail-image" alt="">
+        <div class="gallery-controls" id="gallery-controls" role="group" aria-label="Fotos de la prenda"></div>
+        <p class="gallery-note">Fotos de Pandora y recreaciones de referencia.</p>
       </div>
       <div class="detail-copy">
         <p class="eyebrow" id="detail-category"></p>
         <h2 id="product-title"></h2>
+        <p class="detail-price"><strong id="detail-price"></strong> <span>Precio de prueba</span></p>
         <p id="detail-description"></p>
         <dl class="product-specs">
           <div><dt>Color</dt><dd id="detail-colors"></dd></div>
-          <div><dt>Aspecto de la tela</dt><dd id="detail-fabric"></dd></div>
-          <div><dt>Composición</dt><dd>A confirmar con Pandora</dd></div>
+          <div><dt>Tela</dt><dd id="detail-fabric"></dd></div>
         </dl>
         <a class="text-link original-link" id="detail-source" target="_blank" rel="noopener noreferrer">Ver publicación en Instagram <span aria-hidden="true">↗</span></a>
         <form id="product-form">
@@ -202,10 +228,10 @@
     <p id="cart-empty">Tu carrito está vacío. Explorá el catálogo para armar tu pedido.</p>
     <ul class="cart-items" id="cart-items" aria-label="Prendas en el carrito"></ul>
     <div class="summary" id="summary" hidden>
-      <h3>Tu pedido para WhatsApp</h3>
-      <p id="message-preview"></p>
+      <p class="cart-total"><strong>Total de prueba</strong><strong id="cart-total"></strong></p>
       <a class="button button-buy" id="open-whatsapp" target="_blank" rel="noopener noreferrer">Abrir en WhatsApp <span aria-hidden="true">↗</span></a>
-      <p class="help-text">WhatsApp abre el mensaje preparado. En esta demo elegís el destinatario y revisás el mensaje antes de enviarlo.</p>
+      <p class="help-text">El pedido se abre en el WhatsApp de prueba de Mi Negocio Web. Podés editar el mensaje antes de enviarlo.</p>
+      <details class="message-details"><summary>Ver mensaje completo</summary><p id="message-preview"></p></details>
     </div>
     <button class="secondary-button" type="button" id="continue-shopping">Seguir mirando</button>
     <p class="sr-only" id="cart-status" role="status"></p>

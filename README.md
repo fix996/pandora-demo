@@ -6,9 +6,9 @@ Para probar desde un servidor local, ejecutar `python -m http.server 8764 --bind
 
 ## Recorrido de la demo
 
-Elegir un filtro, abrir una prenda y seleccionar color, talle y cantidad. «Agregar al carrito» permite seguir mirando. «Comprar» carga la prenda elegida y abre el pedido. El carrito queda accesible en la cabecera mientras se recorre la página. Se pueden ajustar cantidades dentro del stock de ejemplo y quitar prendas. El carrito dura mientras permanece abierta la página.
+Elegir un filtro, abrir una prenda y seleccionar color, talle y cantidad. «Agregar al carrito» permite seguir mirando. «Comprar» carga la prenda elegida y abre el pedido. El carrito queda accesible en la cabecera y muestra subtotales y total. Se pueden ajustar cantidades dentro del stock de ejemplo y quitar prendas. El carrito dura mientras permanece abierta la página.
 
-La ficha describe el corte y el aspecto de la tela a partir de la foto original. La composición, el precio, los talles y el stock reales quedan sujetos a confirmación de Pandora. «Abrir en WhatsApp» prepara el texto del pedido con prendas, colores, talles y cantidades. El visitante elige el destinatario y confirma el envío en WhatsApp. La demo no reserva stock ni procesa pagos.
+La ficha describe el corte y el aspecto de la tela a partir de la foto de Pandora. Los precios de prueba se definen en pesos argentinos en `catalogo.js`. «Abrir en WhatsApp» lleva al contacto de prueba de Mi Negocio Web. El mensaje lleva las cantidades, los precios unitarios, los subtotales, el total y un enlace público por prenda. Cada enlace abre la ficha con el parámetro `producto`. El visitante puede editar el mensaje antes de enviarlo. La demo no reserva stock ni procesa pagos.
 
 ## Fuentes de la tienda y de las fotos
 
@@ -16,7 +16,7 @@ La ficha describe el corte y el aspecto de la tela a partir de la foto original.
 - La foto de portada y las fotos de producto proceden de las publicaciones del comercio. Cada ficha enlaza su publicación y el identificador correspondiente está en `catalogo.js`.
 - Hay dos vistas generadas por prenda en `assets/vistas/`. Se usó ImageGen con la publicación original como referencia visual. La instrucción común fue conservar el color, el corte, el largo, los detalles y el aspecto de la tela de cada prenda. Para la lateral se pidió un giro moderado. Para el detalle se pidió un encuadre cercano del rasgo visible de cada prenda, como el ribete, los botones, el bolsillo o la abertura. Las fichas identifican estas vistas como generadas y las muestran junto a la foto original.
 - La sección del local indica «Falta foto del local» hasta recibir una imagen actual de Pandora.
-- El perfil de Instagram está confirmado. Falta confirmar si el negocio tiene Facebook o un enlace oficial de WhatsApp.
+- El perfil de Instagram está confirmado. El WhatsApp del carrito corresponde a Mi Negocio Web para pedidos de prueba. El de Pandora queda pendiente de confirmar para un sitio oficial.
 - Las tres reseñas de cinco estrellas y el avatar público de Ana urx vienen de la [pestaña Reseñas de Pandora en Google Maps](https://www.google.com/maps/place/Pandora+Clothing/@-30.7245593,-64.8039687,17z/data=!4m8!3m7!1s0x942dc37be1e10aad:0x9fcc50710e700041!8m2!3d-30.7245593!4d-64.8039687!9m1!1b1!16s%2Fg%2F11gdkjnt6c). La reseña larga se muestra como extracto. Para opinar se usa la ficha de Google.
 - El nombre de la marca se presenta con una serif de estilo similar a la del perfil. La demo usa Georgia y Geist, con una paleta editorial propia en chocolate, rosa suave y crema.
 - Para convertir la demo en el sitio oficial, confirmar con Pandora las imágenes autorizadas, los nombres de las prendas y los datos vigentes.
@@ -25,7 +25,7 @@ La ficha describe el corte y el aspecto de la tela a partir de la foto original.
 
 - `index.html` contiene el recorrido y los textos fijos.
 - `styles.css` contiene la presentación adaptable.
-- `catalogo.js` contiene la selección de prendas y sus fuentes.
+- `catalogo.js` contiene la selección de prendas, los precios, las fuentes, la URL pública y el destino de prueba del pedido.
 - `app.js` implementa el menú y los filtros.
 - `ficha.js` maneja las vistas y el selector de variantes.
 - `carrito.js` aplica los límites de cantidad del catálogo de ejemplo y prepara el mensaje para WhatsApp.

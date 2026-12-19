@@ -4,7 +4,6 @@ function setupProductDialog(cart) {
   const dialog = document.querySelector('#product-dialog');
   const form = document.querySelector('#product-form');
   const photo = document.querySelector('#detail-image');
-  const caption = document.querySelector('#detail-caption');
   const gallery = document.querySelector('#gallery-controls');
   const color = document.querySelector('#color');
   const size = document.querySelector('#size');
@@ -47,37 +46,35 @@ function setupProductDialog(cart) {
 
   function renderGallery() {
     const views = [
-      { src: productImage(product), name: 'Original', credit: 'Foto original publicada por Pandora' },
-      { src: `assets/vistas/${product.id}-lateral.jpg`, name: 'Vista lateral', credit: 'Vista lateral de referencia · Generada con IA' },
-      { src: `assets/vistas/${product.id}-detalle.jpg`, name: 'Detalle', credit: 'Vista de detalle de referencia · Generada con IA' },
+      productImage(product),
+      `assets/vistas/${product.id}-lateral.jpg`,
+      `assets/vistas/${product.id}-detalle.jpg`,
     ];
 
-    function show(view) {
-      photo.src = view.src;
-      photo.alt = `${product.name} · ${view.name}`;
-      caption.textContent = view.credit;
+    function show(index) {
+      photo.src = views[index];
+      photo.alt = `${product.name} · Foto ${index + 1}`;
     }
 
-    const controls = views.map((view, index) => {
+    const controls = views.map((src, index) => {
       const button = document.createElement('button');
       button.type = 'button';
+      button.setAttribute('aria-label', `Foto ${index + 1}`);
       button.setAttribute('aria-pressed', String(index === 0));
       const preview = new Image();
-      preview.src = view.src;
+      preview.src = src;
       preview.alt = '';
       preview.decoding = 'async';
-      const label = document.createElement('span');
-      label.textContent = view.name;
-      button.append(preview, label);
+      button.append(preview);
       button.addEventListener('click', () => {
         gallery.querySelector('[aria-pressed="true"]').setAttribute('aria-pressed', 'false');
         button.setAttribute('aria-pressed', 'true');
-        show(view);
+        show(index);
       });
       return button;
     });
     gallery.replaceChildren(...controls);
-    show(views[0]);
+    show(0);
   }
 
   color.addEventListener('change', renderSizes);
@@ -96,6 +93,7 @@ function setupProductDialog(cart) {
   return function openProduct(selectedProduct) {
     product = selectedProduct;
     document.querySelector('#product-title').textContent = product.name;
+    document.querySelector('#detail-price').textContent = formatPrice(product.price);
     document.querySelector('#detail-category').textContent = product.category;
     document.querySelector('#detail-description').textContent = product.description;
     document.querySelector('#detail-fabric').textContent = product.fabric;

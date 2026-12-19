@@ -58,7 +58,10 @@ function renderProducts(category) {
     photo.height = product.height;
     card.querySelector('.product-category').textContent = product.category;
     card.querySelector('.product-name').textContent = product.name;
-    card.querySelector('button').addEventListener('click', () => openProduct(product));
+    card.querySelector('.product-card-price').textContent = formatPrice(product.price);
+    const button = card.querySelector('button');
+    button.dataset.productId = product.id;
+    button.addEventListener('click', () => openProduct(product));
     return card;
   });
 
@@ -81,3 +84,12 @@ for (const category of categories) {
 }
 
 renderProducts(categories[0]);
+
+const productId = new URLSearchParams(window.location.search).get('producto');
+const linkedProduct = products.find((product) => product.id === productId);
+if (linkedProduct) {
+  const button = productList.querySelector(`[data-product-id="${linkedProduct.id}"]`);
+  button.scrollIntoView({ block: 'center', behavior: 'instant' });
+  button.focus({ preventScroll: true });
+  openProduct(linkedProduct);
+}

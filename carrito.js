@@ -9,6 +9,7 @@ function setupCart(onContinueShopping) {
   const status = document.querySelector('#cart-status');
   const continueShopping = document.querySelector('#continue-shopping');
   const summary = document.querySelector('#summary');
+  const cartTotal = document.querySelector('#cart-total');
   const messagePreview = document.querySelector('#message-preview');
   const whatsapp = document.querySelector('#open-whatsapp');
   const notice = document.querySelector('#notice');
@@ -29,12 +30,25 @@ function setupCart(onContinueShopping) {
   }
 
   function updateMessage() {
-    const lines = [...cart.values()].map(({ product, variant, size, quantity }) =>
-      `• ${quantity} × ${product.name} · ${variant.color} · talle ${size}`
-    );
-    const message = ['Hola, Pandora. Me interesan estas prendas.', '', ...lines, '', 'Pedido de demostración.'].join('\n');
+    let total = 0;
+    const lines = [...cart.values()].map(({ product, variant, size, quantity }) => {
+      const subtotal = product.price * quantity;
+      total += subtotal;
+      return [
+        `• ${product.name} · ${variant.color} · talle ${size}`,
+        `${quantity} × ${formatPrice(product.price)} = ${formatPrice(subtotal)}`,
+        productUrl(product),
+      ].join('\n');
+    });
+    const totalText = formatPrice(total);
+    const message = [
+      'Hola, Mi Negocio Web. Este es un pedido de prueba de Pandora.',
+      ...lines,
+      `Total de prueba · ${totalText} ARS`,
+    ].join('\n\n');
+    cartTotal.textContent = totalText;
     messagePreview.textContent = message;
-    const destination = new URL('https://wa.me/');
+    const destination = new URL(`https://wa.me/${demoWhatsappNumber}`);
     destination.searchParams.set('text', message);
     whatsapp.href = destination.href;
   }
@@ -46,6 +60,7 @@ function setupCart(onContinueShopping) {
       row.querySelector('img').src = productImage(product);
       row.querySelector('strong').textContent = product.name;
       row.querySelector('p').textContent = `${variant.color} · Talle ${size}`;
+      const rowSubtotal = row.querySelector('.item-subtotal');
 
       const remove = row.querySelector('.remove-button');
       const increase = row.querySelector('.increase-button');
@@ -58,6 +73,7 @@ function setupCart(onContinueShopping) {
 
       function showQuantity() {
         quantityLabel.textContent = item.quantity;
+        rowSubtotal.textContent = formatPrice(product.price * item.quantity);
         decrease.setAttribute('aria-disabled', String(item.quantity === 1));
         increase.setAttribute('aria-disabled', String(item.quantity === variant.sizes[size]));
       }
