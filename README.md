@@ -8,7 +8,7 @@ Para probar desde un servidor local, ejecutar `python -m http.server 8764 --bind
 
 Elegir un filtro, abrir una prenda y seleccionar color, talle y cantidad. «Agregar al carrito» permite seguir mirando. «Comprar» carga la prenda elegida y abre el pedido. El carrito queda accesible en la cabecera y muestra subtotales y total. Se pueden ajustar cantidades dentro del stock de ejemplo y quitar prendas. El carrito dura mientras permanece abierta la página.
 
-La ficha describe el corte y el aspecto de la tela a partir de la foto de Pandora. Los precios de prueba se definen en pesos argentinos en `catalogo.js`. «Abrir en WhatsApp» lleva al contacto de prueba de Mi Negocio Web. El mensaje lleva las cantidades, los precios unitarios, los subtotales, el total y un enlace público por prenda. Cada enlace abre la ficha con el parámetro `producto`. El visitante puede editar el mensaje antes de enviarlo. La demo no reserva stock ni procesa pagos.
+La ficha describe el corte a partir de la foto de Pandora. Los nombres de las telas son datos de ejemplo del catálogo. Los precios de prueba se definen en pesos argentinos en `catalogo.js`. «Abrir en WhatsApp» lleva al contacto de prueba de Mi Negocio Web. El mensaje lleva las cantidades, los precios unitarios, los subtotales, el total y un enlace público por prenda. Cada enlace abre la ficha con el parámetro `producto`. El visitante puede editar el mensaje antes de enviarlo. La demo no reserva stock ni procesa pagos.
 
 ## Fuentes de la tienda y de las fotos
 
