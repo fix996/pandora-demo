@@ -10,18 +10,21 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23412727'/%3E%3Ctext x='32' y='47' font-family='Georgia' font-size='44' text-anchor='middle' fill='%23fff6ed'%3EP%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
   <script src="catalogo.js" defer></script>
+  <script src="carrito.js" defer></script>
+  <script src="ficha.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
-  <div class="demo-bar">Propuesta no oficial para Pandora <span aria-hidden="true">✦</span> Demo de Mi Negocio Web</div>
-  <header class="site-header" id="inicio">
+  <div class="demo-bar" id="inicio">Propuesta no oficial para Pandora <span aria-hidden="true">✦</span> Demo de Mi Negocio Web</div>
+  <header class="site-header">
     <nav class="navigation" aria-label="Navegación principal">
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" hidden>
         <span class="menu-icon" aria-hidden="true"></span> Menú
       </button>
       <div class="nav-links" id="nav-links">
         <a href="#coleccion">Colección</a>
+        <a href="#resenas">Reseñas</a>
         <a href="#local">El local</a>
       </div>
       <a class="wordmark" href="#inicio" aria-label="Pandora Clothing, inicio">Pandora<span>Clothing</span></a>
@@ -56,12 +59,40 @@
           <p class="eyebrow">La vidriera de Pandora</p>
           <h2 id="collection-title">Elegí tu próximo look.</h2>
         </div>
-        <p>Agregá tus prendas favoritas al carrito y armá una consulta. Las fotos vienen de las publicaciones de Pandora.</p>
+        <p>Elegí el talle y el color en cada ficha. Podés preparar tu pedido y llevarlo a WhatsApp.</p>
       </div>
       <div class="catalogue-controls" role="group" aria-label="Filtrar por tipo de prenda" id="filters"></div>
       <p id="product-count" class="sr-only" role="status"></p>
       <div class="products" id="products"></div>
       <noscript><p>Activá JavaScript para recorrer el catálogo y usar el carrito.</p></noscript>
+    </section>
+
+    <section class="reviews section-width" id="resenas" aria-labelledby="reviews-title" tabindex="-1">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Reseñas de Google</p>
+          <h2 id="reviews-title">Lo que cuentan de Pandora.</h2>
+        </div>
+        <a class="button button-buy" href="https://www.google.com/maps/place/Pandora+Clothing/@-30.7245593,-64.8039687,17z/data=!4m8!3m7!1s0x942dc37be1e10aad:0x9fcc50710e700041!8m2!3d-30.7245593!4d-64.8039687!9m1!1b1!16s%2Fg%2F11gdkjnt6c" target="_blank" rel="noopener noreferrer">Dejar una opinión en Google <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="review-grid">
+        <article class="review-card">
+          <header class="review-author"><img src="assets/resena-ana.png" width="36" height="36" alt="" loading="lazy"><h3>Ana urx</h3></header>
+          <p class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</p>
+          <blockquote>«Linda atención, linda ropa y buenos precios !!»</blockquote>
+          <p class="review-note">Extracto de su reseña</p>
+        </article>
+        <article class="review-card">
+          <header class="review-author"><h3>Donasiana Caceres</h3></header>
+          <p class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</p>
+          <blockquote>«me encantó, lugar de recreo !!! Feliz !!!»</blockquote>
+        </article>
+        <article class="review-card">
+          <header class="review-author"><h3>Gabi Paoli</h3></header>
+          <p class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</p>
+          <blockquote>«La ropa más linda aca»</blockquote>
+        </article>
+      </div>
     </section>
 
     <section class="store" id="local" aria-labelledby="store-title" tabindex="-1">
@@ -85,7 +116,7 @@
       <div>
         <p class="eyebrow">Una propuesta para Pandora</p>
         <h2 id="proposal-title">Tu vidriera, en un solo link.</h2>
-        <p>Desde tu bio de Instagram, cada clienta podría ver las prendas, indicar su talle y saber cómo llegar al local. Probá cómo se vería esa consulta en esta demo.</p>
+        <p>Desde la bio de Instagram, tus clientas podrían ver las prendas, elegir talle y color y armar un pedido para WhatsApp.</p>
       </div>
       <a class="button button-dark" href="#coleccion">Probá el catálogo <span aria-hidden="true">↑</span></a>
     </section>
@@ -131,25 +162,34 @@
   <dialog class="modal product-modal" id="product-dialog" aria-labelledby="product-title">
     <button class="close-button" type="button" data-close aria-label="Cerrar ficha" autofocus>×</button>
     <div class="product-layout">
-      <img id="detail-image" class="detail-image" alt="">
+      <div class="detail-gallery">
+        <figure>
+          <img id="detail-image" class="detail-image" alt="">
+          <figcaption id="detail-caption" aria-live="polite"></figcaption>
+        </figure>
+        <div class="gallery-controls" id="gallery-controls" role="group" aria-label="Vistas de la prenda"></div>
+      </div>
       <div class="detail-copy">
         <p class="eyebrow" id="detail-category"></p>
         <h2 id="product-title"></h2>
         <p id="detail-description"></p>
+        <dl class="product-specs">
+          <div><dt>Color</dt><dd id="detail-colors"></dd></div>
+          <div><dt>Aspecto de la tela</dt><dd id="detail-fabric"></dd></div>
+          <div><dt>Composición</dt><dd>A confirmar con Pandora</dd></div>
+        </dl>
         <a class="text-link original-link" id="detail-source" target="_blank" rel="noopener noreferrer">Ver publicación en Instagram <span aria-hidden="true">↗</span></a>
         <form id="product-form">
-          <label for="size">¿Qué talle querés consultar?</label>
-          <select id="size" name="size">
-            <option value="">Consultar talles</option>
-            <option>XS</option>
-            <option>S</option>
-            <option>M</option>
-            <option>L</option>
-            <option>XL</option>
-            <option>XXL</option>
-          </select>
-          <p class="help-text">Elegí el talle que querés consultar.</p>
-          <button class="button button-dark" type="submit">Agregar al carrito <span aria-hidden="true">+</span></button>
+          <div class="variant-fields">
+            <div><label for="color">Color</label><select id="color" name="color" required></select></div>
+            <div><label for="size">Talle</label><select id="size" name="size" required></select></div>
+            <div><label for="quantity">Cantidad</label><select id="quantity" name="quantity" required></select></div>
+          </div>
+          <p class="help-text" id="stock-status" role="status"></p>
+          <div class="product-actions">
+            <button class="button button-dark" type="submit" value="add">Agregar al carrito <span aria-hidden="true">+</span></button>
+            <button class="button button-buy" type="submit" value="buy">Comprar <span aria-hidden="true">↗</span></button>
+          </div>
         </form>
       </div>
     </div>
@@ -157,16 +197,16 @@
 
   <dialog class="modal cart-modal" id="cart-dialog" aria-labelledby="cart-title">
     <button class="close-button" type="button" data-close aria-label="Cerrar carrito" autofocus>×</button>
-    <p class="eyebrow">Consulta de demostración</p>
+    <p class="eyebrow">Pedido de demostración</p>
     <h2 id="cart-title">Carrito</h2>
-    <p id="cart-empty">Tu carrito está vacío. Explorá el catálogo para armar tu consulta.</p>
+    <p id="cart-empty">Tu carrito está vacío. Explorá el catálogo para armar tu pedido.</p>
     <ul class="cart-items" id="cart-items" aria-label="Prendas en el carrito"></ul>
     <div class="summary" id="summary" hidden>
-      <h3 tabindex="-1">Así quedaría tu mensaje</h3>
+      <h3>Tu pedido para WhatsApp</h3>
       <p id="message-preview"></p>
-      <p class="help-text">Vista previa. En esta demo no se envían mensajes ni se hacen reservas.</p>
+      <a class="button button-buy" id="open-whatsapp" target="_blank" rel="noopener noreferrer">Abrir en WhatsApp <span aria-hidden="true">↗</span></a>
+      <p class="help-text">WhatsApp abre el mensaje preparado. En esta demo elegís el destinatario y revisás el mensaje antes de enviarlo.</p>
     </div>
-    <button class="button button-dark" type="button" id="preview-message" hidden>Ver consulta simulada <span aria-hidden="true">↗</span></button>
     <button class="secondary-button" type="button" id="continue-shopping">Seguir mirando</button>
     <p class="sr-only" id="cart-status" role="status"></p>
   </dialog>
