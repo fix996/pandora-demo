@@ -10,11 +10,15 @@ function setupCart(onContinueShopping) {
   const continueShopping = document.querySelector('#continue-shopping');
   const summary = document.querySelector('#summary');
   const cartTotal = document.querySelector('#cart-total');
+  const paymentMethod = document.querySelector('#payment-method');
   const messagePreview = document.querySelector('#message-preview');
   const whatsapp = document.querySelector('#open-whatsapp');
   const notice = document.querySelector('#notice');
   const cart = new Map();
+  const pickupAddress = document.querySelector('#local address').textContent.trim();
   let noticeTimer;
+
+  document.querySelector('#pickup-address').textContent = pickupAddress;
 
   function variantKey(product, variant, size) {
     return JSON.stringify([product.id, variant.color, size]);
@@ -41,16 +45,20 @@ function setupCart(onContinueShopping) {
       ].join('\n');
     });
     const totalText = formatPrice(total);
+    const payment = paymentMethod.value;
     const message = [
       'Hola, Mi Negocio Web. Este es un pedido de prueba de Pandora.',
       ...lines,
       `Total de prueba · ${totalText} ARS`,
+      `Forma de pago · ${payment || 'A elegir'}\nRetiro en el local · ${pickupAddress}`,
     ].join('\n\n');
     cartTotal.textContent = totalText;
     messagePreview.textContent = message;
     const destination = new URL(`https://wa.me/${demoWhatsappNumber}`);
     destination.searchParams.set('text', message);
-    whatsapp.href = destination.href;
+    if (payment) whatsapp.href = destination.href;
+    else whatsapp.removeAttribute('href');
+    whatsapp.setAttribute('aria-disabled', String(!payment));
   }
 
   function render() {
@@ -106,8 +114,14 @@ function setupCart(onContinueShopping) {
     summary.hidden = cart.size === 0;
     updateCount();
     if (cart.size > 0) updateMessage();
-    else whatsapp.removeAttribute('href');
+    else {
+      paymentMethod.value = '';
+      whatsapp.removeAttribute('href');
+      whatsapp.setAttribute('aria-disabled', 'true');
+    }
   }
+
+  paymentMethod.addEventListener('change', updateMessage);
 
   continueShopping.addEventListener('click', () => {
     dialog.close();

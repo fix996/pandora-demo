@@ -117,34 +117,34 @@
         <div>
           <p class="eyebrow">Una propuesta para Pandora</p>
           <h2 id="proposal-title">Tu vidriera, en un solo link.</h2>
-          <p>Tu catálogo puede estar abierto las 24 horas, incluso cuando el local está cerrado. Desde la bio de Instagram, tus clientas pueden buscar una prenda, ver el precio y consultar talles y colores antes de escribirte.</p>
+          <p>Una vidriera online para que más personas conozcan Pandora. Desde Instagram pueden llegar al catálogo, ver lo que les gusta y armar un pedido, incluso cuando el local está cerrado.</p>
         </div>
         <a class="button button-dark" href="#coleccion">Probá el catálogo <span aria-hidden="true">↑</span></a>
       </div>
       <div class="proposal-benefits">
-        <div><h3>Menos preguntas repetidas</h3><p>El horario, la dirección y las dudas frecuentes quedan publicados. Cada ficha reúne fotos, precio, talle y color para que la clienta pueda decidir desde el celu.</p></div>
-        <div><h3>Pedidos listos en WhatsApp</h3><p>Te llega un mensaje con las prendas elegidas, las cantidades, el total y un enlace a cada ficha. Podés abrirla para revisar el precio antes de confirmar.</p></div>
-        <div><h3>El pago y la entrega los manejás vos</h3><p>Podés acordar efectivo al retirar, transferencia por alias o Mercado Pago. Confirmado el pedido, coordinás el retiro en el local o un envío según lo que ofrezcas.</p></div>
+        <div><h3>Otra forma de encontrar Pandora</h3><p>Un mismo enlace sirve para la bio de Instagram y para compartir la colección por WhatsApp.</p></div>
+        <div><h3>La información antes de pedir</h3><p>Fotos, precios, talles, horarios y dirección quedan disponibles en un solo lugar.</p></div>
+        <div><h3>Pedidos con los datos listos</h3><p>El mensaje llega con las prendas, el total y el medio de pago elegido. El local confirma el pedido y coordina el retiro.</p></div>
       </div>
     </section>
 
     <section class="faq section-width" id="preguntas" aria-labelledby="faq-title">
       <h2 id="faq-title">Preguntas frecuentes</h2>
       <details>
-        <summary>¿Puedo mirar las prendas fuera del horario del local?</summary>
-        <p>Sí, el catálogo se puede recorrer a cualquier hora. <a href="#local">Consultá el horario y la dirección del local</a> para planear tu visita.</p>
+        <summary>¿Dónde veo el precio y los talles?</summary>
+        <p>Abrí una prenda para ver el precio, las fotos y sus opciones de talle y color. Los datos de este catálogo son de prueba.</p>
       </details>
       <details>
         <summary>¿Cómo hago un pedido?</summary>
-        <p>Abrí la ficha, elegí el talle, el color y la cantidad. Al tocar «Comprar», el carrito arma un mensaje con el total y la ficha de cada prenda. En esta demo, el mensaje va al WhatsApp de prueba de Mi Negocio Web.</p>
+        <p>Elegí el talle, el color y la cantidad. En el carrito podés revisar el total, elegir cómo te gustaría pagar y mandar el pedido por WhatsApp.</p>
       </details>
       <details>
-        <summary>¿Cómo se coordina el pago?</summary>
-        <p>En una venta real, Pandora confirmaría el importe y los medios habilitados antes de cobrar. El efectivo al retirar, la transferencia por alias y Mercado Pago son ejemplos. Los precios de esta demo son de prueba.</p>
+        <summary>¿Cómo puedo pagar?</summary>
+        <p>En el carrito podés elegir efectivo, transferencia o Mercado Pago. Tu elección queda en el mensaje para que el local te confirme cómo completar el pago.</p>
       </details>
       <details>
-        <summary>¿Puedo retirar mi pedido o pedir un envío?</summary>
-        <p>El retiro se podría coordinar por WhatsApp en Alvear 125. Los envíos, el costo y los plazos dependerían de lo que acuerdes con el local.</p>
+        <summary>¿Dónde retiro mi pedido?</summary>
+        <p>El retiro se coordina en Pandora, en Alvear 125. Esperá a que el local te confirme que está listo y <a href="#local">mirá el horario de atención</a> antes de ir.</p>
       </details>
     </section>
   </main>
@@ -229,8 +229,18 @@
     <ul class="cart-items" id="cart-items" aria-label="Prendas en el carrito"></ul>
     <div class="summary" id="summary" hidden>
       <p class="cart-total"><strong>Total de prueba</strong><strong id="cart-total"></strong></p>
-      <a class="button button-buy" id="open-whatsapp" target="_blank" rel="noopener noreferrer">Abrir en WhatsApp <span aria-hidden="true">↗</span></a>
-      <p class="help-text">El pedido se abre en el WhatsApp de prueba de Mi Negocio Web. Podés editar el mensaje antes de enviarlo.</p>
+      <div class="checkout-options">
+        <label for="payment-method">Forma de pago</label>
+        <select id="payment-method" name="payment">
+          <option value="">Elegí una opción</option>
+          <option>Efectivo</option>
+          <option>Transferencia</option>
+          <option>Mercado Pago</option>
+        </select>
+        <p><strong>Retiro en el local</strong> · <span id="pickup-address"></span></p>
+      </div>
+      <a class="button button-buy" id="open-whatsapp" role="link" aria-disabled="true" target="_blank" rel="noopener noreferrer">Abrir en WhatsApp <span aria-hidden="true">↗</span></a>
+      <p class="help-text">El pedido se abre en el WhatsApp de prueba de Mi Negocio Web. El pago y el retiro se coordinan con el local.</p>
       <details class="message-details"><summary>Ver mensaje completo</summary><p id="message-preview"></p></details>
     </div>
     <button class="secondary-button" type="button" id="continue-shopping">Seguir mirando</button>
