@@ -11,6 +11,7 @@ function setupCart(onContinueShopping) {
   const summary = document.querySelector('#summary');
   const cartTotal = document.querySelector('#cart-total');
   const paymentMethod = document.querySelector('#payment-method');
+  const pickupLabel = document.querySelector('#pickup-address');
   const messagePreview = document.querySelector('#message-preview');
   const whatsapp = document.querySelector('#open-whatsapp');
   const notice = document.querySelector('#notice');
@@ -18,7 +19,8 @@ function setupCart(onContinueShopping) {
   const pickupAddress = document.querySelector('#local address').textContent.trim();
   let noticeTimer;
 
-  document.querySelector('#pickup-address').textContent = pickupAddress;
+  // Una pestaña abierta puede conservar el HTML anterior durante el despliegue de Pages.
+  if (pickupLabel) pickupLabel.textContent = pickupAddress;
 
   function variantKey(product, variant, size) {
     return JSON.stringify([product.id, variant.color, size]);
@@ -45,20 +47,21 @@ function setupCart(onContinueShopping) {
       ].join('\n');
     });
     const totalText = formatPrice(total);
-    const payment = paymentMethod.value;
+    const payment = paymentMethod?.value;
     const message = [
       'Hola, Mi Negocio Web. Este es un pedido de prueba de Pandora.',
       ...lines,
       `Total de prueba · ${totalText} ARS`,
-      `Forma de pago · ${payment || 'A elegir'}\nRetiro en el local · ${pickupAddress}`,
+      paymentMethod ? `Forma de pago · ${payment || 'A elegir'}\nRetiro en el local · ${pickupAddress}` : `Retiro en el local · ${pickupAddress}`,
     ].join('\n\n');
     cartTotal.textContent = totalText;
     messagePreview.textContent = message;
     const destination = new URL(`https://wa.me/${demoWhatsappNumber}`);
     destination.searchParams.set('text', message);
-    if (payment) whatsapp.href = destination.href;
+    const canShare = !paymentMethod || Boolean(payment);
+    if (canShare) whatsapp.href = destination.href;
     else whatsapp.removeAttribute('href');
-    whatsapp.setAttribute('aria-disabled', String(!payment));
+    whatsapp.setAttribute('aria-disabled', String(!canShare));
   }
 
   function render() {
@@ -115,13 +118,13 @@ function setupCart(onContinueShopping) {
     updateCount();
     if (cart.size > 0) updateMessage();
     else {
-      paymentMethod.value = '';
+      if (paymentMethod) paymentMethod.value = '';
       whatsapp.removeAttribute('href');
       whatsapp.setAttribute('aria-disabled', 'true');
     }
   }
 
-  paymentMethod.addEventListener('change', updateMessage);
+  paymentMethod?.addEventListener('change', updateMessage);
 
   continueShopping.addEventListener('click', () => {
     dialog.close();
